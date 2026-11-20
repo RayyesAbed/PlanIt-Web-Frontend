@@ -19,8 +19,8 @@ const MenuItems = [
     icon: <Gauge />,
   },
   {
-    locale: "story",
-    path: "/story",
+    locale: "stories",
+    path: "/stories",
     icon: <BookText />,
   },
   {
