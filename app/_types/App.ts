@@ -13,3 +13,15 @@ export type Task = {
 export type FetchedTasks = {
   getUserTasks: [Task];
 };
+
+export type Story = {
+  __typename?: string;
+  _id?: string;
+  title: string;
+  description: string;
+  tasks: [Task];
+};
+
+export type FetchedStories = {
+  getUserStories: [Story];
+};
