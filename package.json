@@ -23,6 +23,7 @@
     "clsx": "^2.1.1",
     "cn": "^0.2.6",
     "date-fns": "^4.1.0",
+    "embla-carousel-react": "^8.6.0",
     "graphql": "^16.14.2",
     "i18next": "^25.5.2",
     "i18next-resources-to-backend": "^1.2.1",
