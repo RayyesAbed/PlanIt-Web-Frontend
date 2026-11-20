@@ -77,3 +77,23 @@ export const DELETE_TASK = gql`
     }
   }
 `;
+
+export const GET_USER_STORIES = gql`
+  query {
+    getUserStories {
+      _id
+      title
+      description
+      tasks {
+        _id
+        name
+        dueDate
+        description
+        isCompleted
+        priority
+        points
+        isDue
+      }
+    }
+  }
+`;
