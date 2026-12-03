@@ -1,6 +1,19 @@
+import { GET_USER_STORIES } from "@/app/_graphql/typeDefs";
+import { FetchedStories } from "@/app/_types/App";
+import { useQuery } from "@apollo/client/react";
 import Image from "next/image";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/app/_components/shared/ui/carousel";
+import StoryCarouselCard from "./StoryCarouselCard";
 
 const StoriesHeader = () => {
+  const { data } = useQuery<FetchedStories>(GET_USER_STORIES);
+
   return (
     <section className="bg-white dark:bg-[#5b5b5b] absolute top-16 p-7 w-[95%] lg:w-[97.5%] ml-[2.5%] lg:ml-0 h-[85%] rounded-[45px] shadow-xl overflow-scroll">
       <section className="flex items-center">
@@ -20,6 +33,19 @@ const StoriesHeader = () => {
           alt="Story generation icon"
           className="cursor-pointer"
         />
+      </section>
+      <section className="flex h-[70vh] justify-center items-center">
+        <Carousel className="w-[92.5%]">
+          <CarouselContent>
+            {data?.getUserStories.map((story, index) => (
+              <CarouselItem key={index}>
+                <StoryCarouselCard story={story} index={index} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
       </section>
     </section>
   );
