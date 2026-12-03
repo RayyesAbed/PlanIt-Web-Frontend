@@ -5,12 +5,14 @@ import selectRandomHeroImage from "../_utils/selectRandomHeroImage";
 const StoryCarouselCard = ({
   story,
   index,
+  onClick,
 }: {
   story: Story;
   index: number;
+  onClick: () => void;
 }) => {
   return (
-    <div className="relative h-[26rem] w-full flex cursor-pointer">
+    <div onClick={onClick} className="relative h-[26rem] w-full flex cursor-pointer">
       <Image
         src={`/stories/heroes/${selectRandomHeroImage()}`}
         alt="PlanIt superhero image"
