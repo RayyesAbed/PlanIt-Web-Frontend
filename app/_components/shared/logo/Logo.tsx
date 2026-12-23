@@ -1,31 +1,37 @@
 import Image from "next/image";
-import PlanItDaytimeLogo from "@/public/logo/PlanItDaytimeLogo.svg";
-import PlanItDarkLogo from "@/public/logo/PlanItDarkLogo.svg";
+import PlanItDaytimeLogo from "@/public/logo/PlanItDaytimeLogo.png";
 import Link from "next/link";
 
 const Logo = ({
   daytimeAlt,
   darkAlt,
+  brandName,
 }: {
   daytimeAlt: string;
   darkAlt: string;
+  brandName?: string;
 }) => {
   return (
-    <Link href="/">
+    <Link href="/" className="flex items-center">
       <Image
         src={PlanItDaytimeLogo}
-        width={160}
-        height={160}
+        width={72}
+        height={72}
         alt={daytimeAlt}
-        className="rounded-4xl block dark:hidden shadow-xl"
+        className="rounded-2xl block dark:hidden shadow-lg"
       />
       <Image
-        src={PlanItDarkLogo}
-        width={160}
-        height={160}
+        src={PlanItDaytimeLogo} // TODO: replace it with PlantIt dark logo
+        width={72}
+        height={72}
         alt={darkAlt}
-        className="rounded-4xl hidden dark:block shadow-xl"
+        className="rounded-2xl hidden dark:block shadow-lg"
       />
+      {brandName && (
+        <span className="ml-4 text-3xl font-bold tracking-tight text-[#282440]">
+          {brandName}
+        </span>
+      )}
     </Link>
   );
 };
