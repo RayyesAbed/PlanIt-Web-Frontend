@@ -13,6 +13,7 @@ import { Spinner } from "@/app/_components/shared/ui/spinner";
 import { EDIT_TASK, GET_USER_TASKS } from "@/app/_graphql/typeDefs";
 import { useMutation } from "@apollo/client/react";
 import { Dispatch, SetStateAction, useState } from "react";
+import { X } from "lucide-react";
 
 const EditTaskDialog = ({
   currentTask,
@@ -48,16 +49,26 @@ const EditTaskDialog = ({
 
   return (
     <>
-      <h1 className="text-[#393838] text-2xl font-bold">
-        {taskLocale.t("editTask")}
-      </h1>
-      <FieldGroup className="mt-5">
+      <header className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-[#29243f] dark:text-white">
+          {taskLocale.t("editTask")}
+        </h1>
+        <button
+          type="button"
+          aria-label={taskLocale.t("cancel")}
+          onClick={handleCancelTask}
+          className="flex size-8 items-center justify-center rounded-full bg-[#f4f2ec] text-[#555] transition hover:bg-[#e9e6df]"
+        >
+          <X size={16} />
+        </button>
+      </header>
+      <FieldGroup className="mt-5 gap-4">
         <Field>
           <FieldLabel htmlFor="fieldgroup-name">
             {taskLocale.t("taskName")}
           </FieldLabel>
           <Input
-            className="bg-[#F2F2F2] border-0"
+            className="h-11 rounded-[14px] border-0 bg-[#f4f2ec] px-4 text-sm shadow-none"
             id="fieldgroup-name"
             placeholder={taskLocale.t("taskNamePlaceholder")}
             value={editedTask.name}
@@ -71,7 +82,7 @@ const EditTaskDialog = ({
             {taskLocale.t("description")}
           </FieldLabel>
           <Textarea
-            className="bg-[#F2F2F2] border-0"
+            className="min-h-[86px] rounded-[14px] border-0 bg-[#f4f2ec] px-4 py-3 text-sm shadow-none"
             id="fieldgroup-description"
             placeholder={taskLocale.t("descriptionPlaceholder")}
             value={editedTask.description}
@@ -92,9 +103,9 @@ const EditTaskDialog = ({
         </Field>
         <Field>
           <FieldLabel>{taskLocale.t("priority")}</FieldLabel>
-          <section className="flex gap-10 text-center items-center">
+          <section className="flex items-center gap-2 text-center">
             <div
-              className={`flex-1/3 rounded-[45px] py-2 px-6 font-semibold cursor-pointer active:scale-95 ${editedTask.priority == "Someday" ? "bg-[#343434] text-white" : "bg-[#F2F2F2]"}`}
+              className={`flex-1 rounded-[14px] py-2.5 px-3 text-sm font-semibold cursor-pointer transition active:scale-95 ${editedTask.priority == "Someday" ? "bg-[#725df5] text-white" : "bg-[#f4f2ec] text-[#29243f]"}`}
               onClick={() =>
                 setEditedTask({ ...editedTask, priority: "Someday" })
               }
@@ -102,7 +113,7 @@ const EditTaskDialog = ({
               {taskLocale.t("someday")}
             </div>
             <div
-              className={`flex-1/3 rounded-[45px] py-2 px-6 font-semibold cursor-pointer active:scale-95 ${editedTask.priority == "Focus" ? "bg-[#343434] text-white" : "bg-[#F2F2F2]"}`}
+              className={`flex-1 rounded-[14px] py-2.5 px-3 text-sm font-semibold cursor-pointer transition active:scale-95 ${editedTask.priority == "Focus" ? "bg-[#725df5] text-white" : "bg-[#f4f2ec] text-[#29243f]"}`}
               onClick={() =>
                 setEditedTask({ ...editedTask, priority: "Focus" })
               }
@@ -110,7 +121,7 @@ const EditTaskDialog = ({
               {taskLocale.t("focus")}
             </div>
             <div
-              className={`flex-1/3 rounded-[45px] py-2 px-6 font-semibold cursor-pointer active:scale-95 ${editedTask.priority == "Asap!" ? "bg-[#343434] text-white" : "bg-[#F2F2F2]"}`}
+              className={`flex-1 rounded-[14px] py-2.5 px-3 text-sm font-semibold cursor-pointer transition active:scale-95 ${editedTask.priority == "Asap!" ? "bg-[#725df5] text-white" : "bg-[#f4f2ec] text-[#29243f]"}`}
               onClick={() =>
                 setEditedTask({ ...editedTask, priority: "Asap!" })
               }
@@ -119,15 +130,15 @@ const EditTaskDialog = ({
             </div>
           </section>
         </Field>
-        <section className="flex gap-10 mb-5">
+        <section className="mb-0 flex gap-2 pt-1">
           <Button
-            className="flex-1/2 cursor-pointer active:scale-97 rounded-[45px] py-6 text-[16px]"
+            className="order-2 flex-1 cursor-pointer active:scale-97 rounded-[14px] bg-[#725df5] py-5 text-sm text-white hover:bg-[#624ce8]"
             onClick={handleSubmitEditTask}
           >
             {loading ? <Spinner className="size-6" /> : taskLocale.t("edit")}
           </Button>
           <Button
-            className="flex-1/2 bg-[#EAEAEA] hover:bg-[#dedcdc] text-[#3E3E3E] cursor-pointer active:scale-97 rounded-[45px] py-6 text-[16px]"
+            className="order-1 flex-1 cursor-pointer active:scale-97 rounded-[14px] bg-[#f4f2ec] py-5 text-sm text-[#29243f] hover:bg-[#e9e6df]"
             onClick={handleCancelTask}
           >
             {taskLocale.t("cancel")}
