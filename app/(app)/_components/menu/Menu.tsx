@@ -1,34 +1,53 @@
 "use client";
+
 import { useTranslation } from "react-i18next";
 import MenuItems from "./MenuItems";
 import ProfileMenuItem from "./ProfileMenuItem";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "@/app/_components/shared/logo/Logo";
 
 const Menu = () => {
   const menuItemLocale = useTranslation("MenuItems");
   const pathName = usePathname();
 
   return (
-    <ul className="ml-[2.5%] mb-10 lg:m-10 w-[95%] lg:w-1/5 h-25 lg:h-[calc(100vh-80px)] rounded-[45px] relative shadow-2xl bg-[rgba(203,203,203,0.82)] dark:bg-[rgba(200,200,200,0.49)]">
-      <ProfileMenuItem />
-      <section className="absolute lg:top-20 w-full flex justify-around lg:block">
-        {MenuItems.map((menuItem, index) => {
+    <aside className="z-10 mx-4 mb-4 flex h-[76px] shrink-0 items-center rounded-[28px] bg-white px-3 shadow-sm sm:mx-6 lg:mx-4 lg:my-6 lg:h-[calc(100dvh-48px)] lg:w-[280px] lg:flex-col lg:items-stretch lg:rounded-[30px] lg:px-4 lg:py-6 dark:bg-[#343144]">
+      <div className="hidden px-3 lg:block">
+        <Logo
+          daytimeAlt="PlanIt logo"
+          darkAlt="PlanIt logo"
+          brandName="PlanIt"
+        />
+        <p className="ml-1 mt-5 text-[12px] font-bold text-[#817d98]">
+          MAKE SPACE FOR EVERYDAY
+        </p>
+      </div>
+      <nav className="flex w-full items-center justify-around gap-1 lg:mt-8 lg:block lg:space-y-2">
+        {MenuItems.map((menuItem) => {
           return (
             <Link
-              key={index}
+              key={menuItem.path}
               href={menuItem.path}
-              className={`font-medium my-4 mx-1 lg:m-4 rounded-[45px] h-16 flex justify-center items-center gap-5 hover:bg-[#242424] hover:text-white dark:hover:bg-[rgba(222,222,222,0.82)] dark:hover:text-[#242424] transition-colors w-20 lg:w-auto ${menuItem.path.includes(pathName) ? "bg-[#242424] text-white dark:bg-[rgba(222,222,222,0.82)] dark:text-[#242424]" : "bg-white text-[#242424] dark:bg-[rgba(50,50,50,0.82)] dark:text-white"}`}
+              aria-current={
+                menuItem.path.includes(pathName) ? "page" : undefined
+              }
+              className={`flex size-12 items-center justify-center rounded-2xl transition-colors lg:h-14 lg:w-full lg:justify-start lg:gap-4 lg:px-4 ${menuItem.path.includes(pathName) ? "bg-[#e9e4ff] text-[#725df5]" : "text-[#29243f] hover:bg-[#f3f1fa] dark:text-white dark:hover:bg-[#454153]"}`}
             >
-              <span>{menuItem.icon}</span>
-              <span className="hidden lg:block">
+              <span className="shrink-0">{menuItem.icon}</span>
+              <span
+                className={`hidden text-[17px] font-medium lg:block ${menuItem.path.includes(pathName) ? "font-semibold" : ""}`}
+              >
                 {menuItemLocale.t(menuItem.locale)}
               </span>
             </Link>
           );
         })}
-      </section>
-    </ul>
+      </nav>
+      <div className="hidden lg:mt-auto lg:block">
+        <ProfileMenuItem />
+      </div>
+    </aside>
   );
 };
 
