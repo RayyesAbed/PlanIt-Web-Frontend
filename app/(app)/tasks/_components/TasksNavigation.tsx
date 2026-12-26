@@ -18,7 +18,7 @@ const TaskNavigationItem = ({
   return (
     <Link
       href={`/tasks?${queryString}`}
-      className={`flex-1/4 text-center ${isActive ? "bg-[#3E3E3E]" : "bg-[#ABA9A9]"} hover:bg-[#3E3E3E] transition-all text-white font-semibold rounded-[45px] py-2 mx-2 shadow-md active:scale-97`}
+      className={`inline-flex min-w-[100px] justify-center rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-[#29243f] text-white dark:bg-[#725df5]" : "bg-white text-[#817d98] hover:bg-[#eeeaff] dark:bg-[#343144]"}`}
     >
       <li>{text}</li>
     </Link>
@@ -27,7 +27,7 @@ const TaskNavigationItem = ({
 
 const TasksNavigation = () => {
   return (
-    <ul className="flex flex-col sm:flex-row justify-center gap-3 my-5">
+    <ul className="flex flex-wrap gap-2">
       <TaskNavigationItem text="Today" queryParams={{ dueDate: "today" }} />
       <TaskNavigationItem text="Upcoming" queryParams={{ dueDate: "future" }} />
       <TaskNavigationItem
