@@ -1,9 +1,8 @@
 import {
-  BookText,
-  Calendar,
-  Gauge,
+  BookOpen,
+  ChartNoAxesColumn,
   Settings,
-  SquareCheck,
+  ListTodo,
   Store,
 } from "lucide-react";
 
@@ -11,27 +10,22 @@ const MenuItems = [
   {
     locale: "tasks",
     path: "/tasks?dueDate=today",
-    icon: <SquareCheck />,
-  },
-  {
-    locale: "performance",
-    path: "/performance",
-    icon: <Gauge />,
+    icon: <ListTodo />,
   },
   {
     locale: "stories",
     path: "/stories",
-    icon: <BookText />,
+    icon: <BookOpen />,
+  },
+  {
+    locale: "performance",
+    path: "/performance",
+    icon: <ChartNoAxesColumn />,
   },
   {
     locale: "store",
     path: "/store",
     icon: <Store />,
-  },
-  {
-    locale: "calendar",
-    path: "/calendar",
-    icon: <Calendar />,
   },
   {
     locale: "settings",
