@@ -57,11 +57,11 @@ export function DateTimePicker({
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger asChild className="bg-[#F2F2F2]">
+      <PopoverTrigger asChild>
         <Button
           variant="outline"
           className={cn(
-            "w-full justify-start text-left font-normal",
+            "h-11 w-full justify-start rounded-[14px] border-0 bg-[#f4f2ec] px-4 text-left text-sm font-normal shadow-none hover:bg-[#f4f2ec]",
             !date && "text-muted-foreground",
           )}
         >
