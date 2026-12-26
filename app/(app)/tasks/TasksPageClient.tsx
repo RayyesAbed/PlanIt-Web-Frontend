@@ -8,13 +8,13 @@ import TasksHeader from "./_components/TasksHeader";
 const TasksPageClient = () => {
   return (
     <motion.main
-      initial={{ y: "-100%" }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="h-dvh flex flex-col-reverse lg:flex-row bg-[#EDEDED] dark:bg-[#393838]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="h-dvh flex flex-col-reverse lg:flex-row bg-[#f8f7f4] dark:bg-[#242231]"
     >
       <Menu />
-      <section className="flex-2/3 flex relative">
+      <section className="flex min-h-0 min-w-0 flex-1">
         <ThemeToggle />
         <TasksHeader />
       </section>
