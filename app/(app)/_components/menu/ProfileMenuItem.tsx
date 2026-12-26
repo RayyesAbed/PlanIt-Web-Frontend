@@ -1,33 +1,31 @@
+"use client";
+
 import { GET_USER_DATA } from "@/app/_graphql/typeDefs";
 import { GetUserDataQuery } from "@/app/_types/Auth";
 import { useQuery } from "@apollo/client/react";
-import Image from "next/image";
-import EmptyProfileImage from "@/public/emptyProfilePicture.svg";
+import { Sparkles } from "lucide-react";
 
 const ProfileMenuItem = () => {
   const { data } = useQuery<GetUserDataQuery>(GET_USER_DATA);
+  const user = data?.getUserData;
 
   return (
-    <li className="bg-[rgba(251,251,251,0.82)] dark:bg-[rgba(50,50,50,0.82)] dark:text-white m-4 rounded-[45px] h-16 w-[calc(100%-32px)] hidden lg:flex justify-center items-center gap-5 absolute">
-      <h1>
-        <Image
-          src={data?.getUserData.picture ?? EmptyProfileImage}
-          alt="Profile photo"
-          width={60}
-          height={60}
-          className="rounded-[45px]"
-        />
-      </h1>
-      <section>
-        <p>{data?.getUserData.name}</p>
-        <p>
-          <span>{data?.getUserData.points}XP</span>
-          <span className="font-semibold ml-5">
-            {data?.getUserData.subscription.name}
-          </span>
+    <section className="flex min-h-[90px] items-center gap-4 rounded-[22px] bg-[#f4f2ec] px-4 dark:bg-[#454153]">
+      <Sparkles
+        className="shrink-0 text-[#725df5]"
+        size={22}
+        fill="currentColor"
+      />
+      <div className="min-w-0">
+        <p className="truncate font-semibold text-[#29243f] dark:text-white">
+          {user?.name ?? "Your profile"}
         </p>
-      </section>
-    </li>
+        <p className="mt-1 text-sm text-[#817d98]">
+          {user?.points ?? 0} XP <span className="px-1">·</span>
+          {user?.subscription.name ?? "Free"}
+        </p>
+      </div>
+    </section>
   );
 };
 
