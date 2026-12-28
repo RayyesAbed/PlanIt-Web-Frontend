@@ -12,6 +12,9 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/app/_components/shared/ui/chart";
+import SummaryCard from "./_components/SummaryCard";
+import Legend from "./_components/Legend";
+import CheckMark from "./_components/CheckMark";
 import { GET_USER_TASKS } from "@/app/_graphql/typeDefs";
 import type { FetchedTasks } from "@/app/_types/App";
 import mondayOfDate from "./_utils/mondayOfDate";
@@ -327,66 +330,5 @@ const PerformancePageClient = () => {
     </motion.main>
   );
 };
-
-function SummaryCard({
-  title,
-  value,
-  detail,
-  tone,
-}: {
-  title: string;
-  value: number;
-  detail: string;
-  tone: "lime" | "white" | "lavender";
-}) {
-  const tones = {
-    lime: "bg-[#d8f85a]",
-    white: "bg-white dark:bg-[#343144]",
-    lavender: "bg-[#e9e4ff] dark:bg-[#39334f]",
-  };
-  return (
-    <article
-      className={`flex min-h-[86px] items-center justify-between rounded-[22px] px-5 py-3 ${tones[tone]}`}
-    >
-      <div>
-        <h2 className="text-sm font-medium">{title}</h2>
-        <p className="mt-2 text-[11px] text-[#625d73] dark:text-[#d4cfee]">
-          {detail}
-        </p>
-      </div>
-      <span className="self-start text-[30px] font-bold leading-none">
-        {value}
-      </span>
-    </article>
-  );
-}
-
-function Legend({
-  color,
-  label,
-  outlined = false,
-}: {
-  color: string;
-  label: string;
-  outlined?: boolean;
-}) {
-  return (
-    <span className="flex items-center gap-1.5">
-      <span
-        className={`size-2 rounded-[2px] ${outlined ? "border border-[#817d98]" : ""}`}
-        style={{ backgroundColor: color }}
-      />
-      {label}
-    </span>
-  );
-}
-
-function CheckMark() {
-  return (
-    <span aria-hidden="true" className="text-[15px] font-bold">
-      ✓
-    </span>
-  );
-}
 
 export default PerformancePageClient;
