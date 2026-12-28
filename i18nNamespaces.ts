@@ -9,6 +9,7 @@ const i18nNamespaces = [
   "AuthAccessibility",
   "MenuItems",
   "Tasks",
+  "Performance",
 ];
 
 export default i18nNamespaces;
