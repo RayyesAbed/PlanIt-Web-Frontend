@@ -1,7 +1,9 @@
 {
   "eyebrow": "تقدمك",
   "title": "الأداء",
-  "sampleData": "بيانات تجريبية",
+  "liveData": "بيانات المهام الفعلية",
+  "loading": "جارٍ تحميل المهام…",
+  "loadError": "تعذر تحميل المهام",
   "week": "الأسبوع",
   "month": "الشهر",
   "periodSelector": "الفترة الزمنية للأداء",
@@ -32,7 +34,10 @@
   "nextMilestone": "الإنجاز التالي: 10",
   "streakHint": "أكمل مهمة واحدة على الأقل يوميًا لمواصلة السلسلة.",
   "dayCompleted": "{{day}}، مكتمل",
+  "dayNotCompleted": "{{day}}، لا توجد مهام مكتملة",
+  "dataNote": "يعتمد التقدم على تواريخ استحقاق مهامك.",
   "strongestDayTitle": "أقوى أيامك؟ {{day}}.",
+  "strongestWeekTitle": "أقوى أسابيعك؟ {{day}}.",
   "strongestDayDetail": "أكملت {{count}} مهام — أعلى عدد يومي لك في هذه الفترة.",
   "tasksDone": "مهام منجزة"
 }

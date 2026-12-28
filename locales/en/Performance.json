@@ -1,7 +1,9 @@
 {
   "eyebrow": "Your progress",
   "title": "Performance",
-  "sampleData": "Sample data",
+  "liveData": "Live task data",
+  "loading": "Loading tasks…",
+  "loadError": "Could not load tasks",
   "week": "Week",
   "month": "Month",
   "periodSelector": "Performance period",
@@ -32,7 +34,10 @@
   "nextMilestone": "Next milestone: 10",
   "streakHint": "Complete at least one task a day to keep it going.",
   "dayCompleted": "{{day}}, completed",
+  "dayNotCompleted": "{{day}}, no completed tasks",
+  "dataNote": "Progress is based on your task due dates.",
   "strongestDayTitle": "Your strongest day? {{day}}.",
+  "strongestWeekTitle": "Your strongest week? {{day}}.",
   "strongestDayDetail": "{{count}} tasks completed — your highest daily count this period.",
   "tasksDone": "tasks done"
 }

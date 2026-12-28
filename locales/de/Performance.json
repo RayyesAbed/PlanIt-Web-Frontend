@@ -1,7 +1,9 @@
 {
   "eyebrow": "Dein Fortschritt",
   "title": "Leistung",
-  "sampleData": "Beispieldaten",
+  "liveData": "Aktuelle Aufgabendaten",
+  "loading": "Aufgaben werden geladen…",
+  "loadError": "Aufgaben konnten nicht geladen werden",
   "week": "Woche",
   "month": "Monat",
   "periodSelector": "Leistungszeitraum",
@@ -32,7 +34,10 @@
   "nextMilestone": "Nächster Meilenstein: 10",
   "streakHint": "Erledige täglich mindestens eine Aufgabe, um die Serie fortzusetzen.",
   "dayCompleted": "{{day}}, erledigt",
+  "dayNotCompleted": "{{day}}, keine Aufgabe erledigt",
+  "dataNote": "Der Fortschritt basiert auf den Fälligkeitsdaten deiner Aufgaben.",
   "strongestDayTitle": "Dein stärkster Tag? {{day}}.",
+  "strongestWeekTitle": "Deine stärkste Woche? {{day}}.",
   "strongestDayDetail": "{{count}} Aufgaben erledigt – dein höchster Tageswert in diesem Zeitraum.",
   "tasksDone": "Aufgaben erledigt"
 }
