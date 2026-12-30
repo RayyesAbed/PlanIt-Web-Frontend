@@ -10,6 +10,7 @@ const i18nNamespaces = [
   "MenuItems",
   "Tasks",
   "Performance",
+  "Settings",
 ];
 
 export default i18nNamespaces;
